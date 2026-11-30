@@ -2,8 +2,8 @@
 
 部署在 **Vercel** 上的 HelloWorld 网站：首页显示 **Hello World!**，同时实时显示**当前服务器时间**。
 
-- **线上地址（已上线）**：<https://yang200412306.github.io/helloworld-yang200412306/>
-- Vercel 地址（可选，需完成手机验证）：`https://helloworld-yang200412306.vercel.app`
+- **Vercel 线上地址（已上线，时间来自服务器）**：<https://helloworld-yang200412306.vercel.app>
+- **GitHub Pages 静态地址（兜底，时间由页面计算）**：<https://yang200412306.github.io/helloworld-yang200412306/>
 - 技术栈：纯静态页面 + Serverless Function，零第三方依赖
 
 ## 一、项目结构（Vercel 原生约定）
@@ -93,7 +93,10 @@ vercel dev
 | `main` | `public/` + `api/time.js` + `local-dev.js` | Vercel 部署用（静态页 + Serverless 时间接口，时间来自服务器） |
 | `gh-pages` | 仅 `index.html` + `style.css` | GitHub Pages 静态托管用（时间由页面每秒计算） |
 
-当前已上线：**<https://yang200412306.github.io/helloworld-yang200412306/>**（GitHub Pages，无需任何登录验证即可部署）
+当前已上线两套：
+
+- **Vercel（生产环境，状态 Ready）**：<https://helloworld-yang200412306.vercel.app>，时间来自 `api/time.js` Serverless 函数；附加预览域名 `helloworld-yang200412306-git-main-acme-f16c2.vercel.app`。
+- **GitHub Pages（静态兜底）**：<https://yang200412306.github.io/helloworld-yang200412306/>，无需登录验证即可访问。
 
 GitHub Pages 的开启方式（命令行）：
 
@@ -110,4 +113,4 @@ gh api --method POST repos/<owner>/<repo>/pages --input pages.json
 - **Pages**：只有静态文件，没有后端；页面上的时间由浏览器本地时钟每秒计算（对外显示的是“当前时间”）。
 - **Vercel**：`api/time.js` 是真正的 Serverless 函数，返回的是**服务器时间**（UTC+8），更贴合「显示当前服务器时间」的要求。
 
-如果之后能完成 Vercel 的手机验证，直接 Import 本仓库的 `main` 分支即可，无需改代码。
+Vercel 已通过 Git 集成关联本仓库 `main` 分支，之后向 `main` 推送提交会自动触发生产部署，无需在页面上手动 Import。
